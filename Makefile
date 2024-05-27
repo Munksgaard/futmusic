@@ -1,6 +1,14 @@
-.PHONY: all
-all:
+.PHONY: play
+play: futmusic.wav
+	mpv $<
+
+futmusic.wav: futmusic
+	rm -f $@
+	echo "" | ./futmusic -b | tail -c+16 | head -c-1 | ffmpeg -f f32le -i - -f mp3 $@
+
+futmusic: futmusic.fut
 	futhark c futmusic.fut
-	rm -f output.wav
-	echo "1.0f32" | ./futmusic -b | tail -c+18 | head -c-1 | ffmpeg -f s8 -i - output.wav
-	mpv output.wav
+
+.PHONY: clean
+clean:
+	rm -f futmusic futmusic.wav
