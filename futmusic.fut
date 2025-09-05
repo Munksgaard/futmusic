@@ -21,6 +21,6 @@ def break (duration: f32): []f32 =
 def play [n] (samples: [n]f32): [n]f32 =
   samples
 
-def main = note 0 1 |> play
+def main = note 0 1 |> take 20 |> play
 
 -- > :audio main
